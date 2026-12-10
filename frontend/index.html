@@ -27,11 +27,17 @@
       </div>
 
       <section class="panel">
-        <label for="destination">¿Adónde querés ir?</label>
-        <input id="destination" type="text" placeholder="Ej. Plaza Independencia">
-        <p class="hint">En esta versión, seleccioná el destino haciendo clic directamente en el mapa.</p>
-        <button id="clearDestination" class="secondary" type="button">Quitar destino</button>
-        <div id="destinationInfo" class="destination-info">Todavía no seleccionaste un destino.</div>
+        <h2 class="panel-title">Planificá tu viaje</h2>
+        <button id="useMyLocation" class="primary-action" type="button">◎ Usar mi ubicación GPS</button>
+        <p id="locationStatus" class="hint">Tu ubicación solo se utiliza si otorgás permiso desde el navegador.</p>
+        <div class="selection-actions">
+          <button id="chooseOrigin" class="secondary" type="button">Elegir origen en mapa</button>
+          <button id="chooseDestination" class="secondary selected" type="button">Elegir destino en mapa</button>
+        </div>
+        <p id="selectionHint" class="hint">Tocá el mapa para marcar el destino.</p>
+        <div id="originInfo" class="destination-info">Origen: sin definir.</div>
+        <div id="destinationInfo" class="destination-info">Destino: sin definir.</div>
+        <button id="clearTrip" class="secondary" type="button">Limpiar origen y destino</button>
       </section>
 
       <section class="panel">
@@ -53,7 +59,7 @@
 
     <section class="map-shell" aria-label="Mapa de colectivos">
       <div id="map"></div>
-      <div class="map-legend"><span class="legend-bus">●</span> Unidad simulada <span class="legend-destination">◆</span> Destino</div>
+      <div class="map-legend"><span class="legend-bus">▰</span> Colectivo <span class="legend-origin">●</span> Origen <span class="legend-destination">◆</span> Destino</div>
       <div id="toast" class="toast" role="status"></div>
     </section>
   </main>
