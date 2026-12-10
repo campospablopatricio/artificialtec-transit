@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Artificialtec Transit</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AT</div>
+      <div><strong>Artificialtec Transit</strong><span>Movilidad urbana · Tucumán</span></div>
+    </div>
+    <div class="status"><span class="pulse"></span> DEMO GPS SIMULADO</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="intro">
+        <p class="eyebrow">MAPA EN VIVO</p>
+        <h1>Movete mejor por la ciudad.</h1>
+        <p class="muted">Explorá las unidades del transporte urbano y seleccioná un destino en el mapa.</p>
+      </div>
+
+      <section class="panel">
+        <label for="destination">¿Adónde querés ir?</label>
+        <input id="destination" type="text" placeholder="Ej. Plaza Independencia">
+        <p class="hint">En esta versión, seleccioná el destino haciendo clic directamente en el mapa.</p>
+        <button id="clearDestination" class="secondary" type="button">Quitar destino</button>
+        <div id="destinationInfo" class="destination-info">Todavía no seleccionaste un destino.</div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><h2>Líneas</h2><button id="toggleAll" class="text-button">Todas</button></div>
+        <div id="lineFilters" class="line-filters"><span class="muted">Cargando líneas…</span></div>
+      </section>
+
+      <section class="panel stats">
+        <div><strong id="busCount">—</strong><span>unidades visibles</span></div>
+        <div><strong id="lastUpdate">—</strong><span>última consulta</span></div>
+      </section>
+
+      <div class="notice">
+        <strong>Prototipo de portfolio</strong>
+        <p>Las unidades y trazas son ficticias. No representan colectivos reales ni información oficial.</p>
+      </div>
+      <footer>Artificialtec · MVP 0.1</footer>
+    </aside>
+
+    <section class="map-shell" aria-label="Mapa de colectivos">
+      <div id="map"></div>
+      <div class="map-legend"><span class="legend-bus">●</span> Unidad simulada <span class="legend-destination">◆</span> Destino</div>
+      <div id="toast" class="toast" role="status"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
