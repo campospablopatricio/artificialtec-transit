@@ -51,7 +51,18 @@ def get_buses(line: str | None = None):
             # Ciclo de movimiento de demostración, independiente por unidad.
             cycle_seconds = 240
             phase = ((now / cycle_seconds) + vehicle_index * 0.47 + int(line_id) * 0.037) % 1
-            lat, lon = _interpolate(path, phase)
+            # La segunda unidad recorre la traza en sentido inverso para probar ambos rumbos.
+            directed_phase = phase if vehicle_index == 0 else (1 - phase) % 1
+            lat, lon = _interpolate(path, directed_phase)
+            next_phase = (directed_phase + (0.002 if vehicle_index == 0 else -0.002)) % 1
+            next_lat, next_lon = _interpolate(path, next_phase)
+            # Rumbo geográfico en grados: 0=norte, 90=este.
+            lat1, lat2 = __import__("math").radians(lat), __import__("math").radians(next_lat)
+            dlon = __import__("math").radians(next_lon - lon)
+            y = __import__("math").sin(dlon) * __import__("math").cos(lat2)
+            x = (__import__("math").cos(lat1) * __import__("math").sin(lat2)
+                 - __import__("math").sin(lat1) * __import__("math").cos(lat2) * __import__("math").cos(dlon))
+            heading = ( __import__("math").degrees(__import__("math").atan2(y, x)) + 360) % 360
             # Pequeño desplazamiento perpendicular visual para separar unidades.
             offset = (vehicle_index - 0.5) * 0.00045
             lat += offset
@@ -61,6 +72,7 @@ def get_buses(line: str | None = None):
                 "branch": "Demo",
                 "latitude": round(lat, 6),
                 "longitude": round(lon, 6),
+                "heading": round(heading, 1),
                 "updated_at": datetime.now(timezone.utc).isoformat(),
                 "source": "simulated",
                 "is_simulated": True,
