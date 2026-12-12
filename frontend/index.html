@@ -5,67 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
   <title>Artificialtec Transit</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">AT</div>
-      <div><strong>Artificialtec Transit</strong><span>Movilidad urbana · Tucumán</span></div>
-    </div>
-    <div class="status"><span class="pulse"></span> DEMO GPS SIMULADO</div>
+    <div class="brand"><div class="brand-mark">AT</div><div><strong>Artificialtec Transit</strong><span>Movilidad urbana · Tucumán</span></div></div>
+    <div id="dataStatus" class="status"><span class="pulse"></span> CONSULTANDO GPS LÍNEA 8</div>
   </header>
-
   <main class="layout">
     <aside class="sidebar">
       <div class="intro">
-        <p class="eyebrow">MAPA EN VIVO</p>
+        <p class="eyebrow">MAPA DE COLECTIVOS</p>
         <h1>Movete mejor por la ciudad.</h1>
-        <p class="muted">Explorá las unidades del transporte urbano y seleccioná un destino en el mapa.</p>
+        <p class="muted">Prueba de integración GPS para la línea 8 de Tucumán.</p>
       </div>
-
       <section class="panel">
-        <h2 class="panel-title">Planificá tu viaje</h2>
+        <h2 class="panel-title">Línea 8 · Seguimiento GPS</h2>
+        <div id="branchFilters" class="branch-filters">
+          <button class="branch-chip active" data-branch="el_bosque">El Bosque</button>
+          <button class="branch-chip" data-branch="san_cayetano">San Cayetano</button>
+        </div>
+        <p id="providerMessage" class="hint">Consultando disponibilidad de la fuente GPS…</p>
+        <p class="hint">La posición del colectivo solo se mostrará cuando llegue desde una fuente GPS real. No se dibujan unidades ficticias para la línea 8.</p>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">Tu ubicación y destino</h2>
         <button id="useMyLocation" class="primary-action" type="button">◎ Usar mi ubicación GPS</button>
-        <p id="locationStatus" class="hint">Tu ubicación solo se utiliza si otorgás permiso desde el navegador.</p>
+        <p id="locationStatus" class="hint">Tu ubicación solo se utiliza si otorgás permiso al navegador.</p>
         <div class="selection-actions">
-          <button id="chooseOrigin" class="secondary" type="button">Elegir origen en mapa</button>
-          <button id="chooseDestination" class="secondary selected" type="button">Elegir destino en mapa</button>
+          <button id="chooseOrigin" class="secondary" type="button">Elegir origen</button>
+          <button id="chooseDestination" class="secondary selected" type="button">Elegir destino</button>
         </div>
         <p id="selectionHint" class="hint">Tocá el mapa para marcar el destino.</p>
         <div id="originInfo" class="destination-info">Origen: sin definir.</div>
         <div id="destinationInfo" class="destination-info">Destino: sin definir.</div>
         <button id="clearTrip" class="secondary" type="button">Limpiar origen y destino</button>
       </section>
-
-      <section class="panel">
-        <div class="section-heading"><h2>Líneas</h2><button id="toggleAll" class="text-button">Todas</button></div>
-        <div id="lineFilters" class="line-filters"><span class="muted">Cargando líneas…</span></div>
-      </section>
-
       <section class="panel stats">
-        <div><strong id="busCount">—</strong><span>unidades visibles</span></div>
+        <div><strong id="busCount">0</strong><span>unidades GPS reales</span></div>
         <div><strong id="lastUpdate">—</strong><span>última consulta</span></div>
       </section>
-
-      <div class="notice">
-        <strong>Prototipo de portfolio</strong>
-        <p>Las unidades y trazas son ficticias. No representan colectivos reales ni información oficial.</p>
-      </div>
-      <footer>Artificialtec · MVP 0.1</footer>
+      <div class="notice"><strong>Fuente GPS</strong><p>Integración preparada para Red Bus. Hasta configurar un servicio autorizado, el mapa no mostrará posiciones inventadas.</p></div>
+      <footer>Artificialtec · Línea 8 · Prueba de integración</footer>
     </aside>
-
     <section class="map-shell" aria-label="Mapa de colectivos">
       <div id="map"></div>
-      <div class="map-legend"><span class="legend-bus">▰</span> Colectivo <span class="legend-origin">●</span> Origen <span class="legend-destination">◆</span> Destino</div>
+      <div class="map-legend"><span class="legend-bus">▰</span> Línea 8 <span class="legend-origin">●</span> Origen <span class="legend-destination">◆</span> Destino</div>
       <div id="toast" class="toast" role="status"></div>
     </section>
   </main>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="/static/app.js"></script>
 </body>
 </html>
