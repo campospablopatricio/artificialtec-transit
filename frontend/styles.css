@@ -20,3 +20,9 @@
 .destination-pin-core{width:28px;height:28px;display:grid;place-items:center;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#db8b35;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0006}
 .legend-origin{color:#2878e8;margin:0 5px 0 12px}
 @media(max-width:760px){.selection-actions{grid-template-columns:1fr 1fr}.panel-title{margin-bottom:9px}}
+
+.branch-filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.branch-chip{border:1px solid #3b4b62;background:#1a293d;color:#dbe6f3;border-radius:8px;padding:10px 7px;font-size:12px;cursor:pointer}
+.branch-chip.active{background:#155d59;border-color:#2ab49f;color:white}
+.status.offline{color:#f3c77c;border-color:#70572c;background:#302718}
+.status:not(.offline){color:#8fe1c6}
