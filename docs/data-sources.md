@@ -1,36 +1,35 @@
-# Investigación de fuentes de datos
+# Fuentes de datos y estado de integración
 
-## Necesidades de información
+## Línea 8
 
-| Dato | Formato deseable | Para qué |
-|---|---|---|
-| Líneas y ramales | GTFS | Catálogo de servicios |
-| Paradas | GTFS stops.txt | Ubicar ascenso y descenso |
-| Recorridos | GTFS shapes.txt | Dibujar trazas oficiales |
-| Horarios | GTFS stop_times.txt / trips.txt | Planificar viajes |
-| Posición de unidades | GTFS-Realtime VehiclePositions o API equivalente | Mapa en vivo |
-| Alertas | GTFS-Realtime Alerts | Interrupciones y desvíos |
+Colectucus declara que la línea 8 tiene GPS en vivo en los ramales El Bosque y San Cayetano (Sáenz Peña). También declara que las posiciones de colectivos y datos de líneas provienen del sistema Red Bus de la Dirección de Transporte de Tucumán.
 
-## Fuentes a investigar
+Referencias públicas:
+- https://colectucus.com.ar/lineas/linea-8/
+- https://colectucus.com.ar/acerca/
+- https://tucuman.miredbus.com.ar/
 
-- Dirección de Transporte de Tucumán: consultar disponibilidad y condiciones de acceso a datos GPS y datos estáticos.
-- Nación Servicios / sistema SUBE o proveedor tecnológico que corresponda: consultar documentación de integración y permisos.
-- Municipalidad de San Miguel de Tucumán: revisar portal de datos abiertos para recorridos, ramales y frecuencias.
-- OpenStreetMap: cartografía base; respetar atribución y política de uso de sus servidores de teselas.
+Estas declaraciones no revelan la URL de la API, el esquema de respuesta ni las condiciones de redistribución. No se ha verificado un endpoint técnico público para consumir posiciones de la línea 8.
 
-## Reglas
+## Integración implementada
 
-- No asumir que una app pública implica que existe una API pública.
-- No automatizar extracción de datos de aplicaciones de terceros sin autorización.
-- No publicar claves, tokens ni datos personales.
-- Registrar timestamp, fuente y calidad de cada posición.
-- Mostrar claramente cuando una ubicación está desactualizada.
+`backend/providers/redbus.py` es un adaptador configurable. No contiene URL inventada ni consume Colectucus. Solo consulta cuando `REDBUS_LINE8_URL` está configurada por el operador del proyecto con una fuente autorizada.
 
-## Plantilla de consulta institucional
+Contrato de entrada esperado por el adaptador:
+`{ "data": [{ "id": "...", "branch": "el_bosque", "latitude": -26.8, "longitude": -65.2, "heading": 90, "updated_at": "ISO-8601" }] }`
 
-Solicitar:
-1. Existencia de API o feed GTFS / GTFS-Realtime.
-2. Documentación técnica y proceso de alta.
-3. Permiso de uso en un proyecto educativo/de portfolio.
-4. Límites de frecuencia, caché y redistribución.
-5. Cobertura de líneas y disponibilidad histórica.
+Este es el contrato interno de nuestro adaptador, no el formato confirmado de Red Bus.
+
+## Calidad y seguridad
+
+- No confundir GPS del pasajero con GPS instalado en el colectivo.
+- No etiquetar posiciones simuladas como reales.
+- No copiar ni redistribuir datos de terceros sin revisar condiciones.
+- No compartir tokens, cookies ni credenciales.
+- Mostrar la fuente y la hora de actualización.
+- Investigar formalmente frecuencia, caché, límites y permiso de uso antes de producción.
+
+## Otras fuentes
+
+- Recorridos y paradas: Cuándo SUBO / Nación Servicios, sujeto a disponibilidad y condiciones.
+- Cartografía: OpenStreetMap, con atribución y respeto de la política de teselas.
